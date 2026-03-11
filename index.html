@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cerco un socio — Software Gestionale RSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blu:    #0a2342;
+    --azzurro:#1a5fa8;
+    --oro:    #c8a84b;
+    --oro2:   #e8c96d;
+    --bianco: #f8f6f1;
+    --grigio: #6b7280;
+  }
+
+  body {
+    background: #d0d4d8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 40px 20px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .flyer {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--bianco);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.35);
+  }
+
+  .header {
+    background: var(--blu);
+    padding: 44px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(200,168,75,0.12);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    right: 40px; bottom: -80px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(26,95,168,0.4);
+  }
+  .tag-linea {
+    display: inline-block;
+    background: var(--oro);
+    color: var(--blu);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+  }
+  .header h1 span { color: var(--oro2); }
+  .header .sottotitolo {
+    margin-top: 14px;
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 380px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 1;
+  }
+
+  .striscia {
+    height: 5px;
+    background: linear-gradient(90deg, var(--oro), var(--oro2), var(--oro));
+  }
+
+  .intro {
+    padding: 32px 48px 28px;
+    border-bottom: 1px solid #e5e0d6;
+  }
+  .intro p {
+    font-size: 16px;
+    color: #374151;
+    line-height: 1.8;
+    text-align: justify;
+  }
+  .intro strong { color: var(--blu); font-weight: 600; }
+
+  .sezione { padding: 28px 48px; }
+  .sezione-titolo {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--azzurro);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sezione-titolo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--azzurro), transparent);
+    opacity: 0.3;
+  }
+
+  .cards { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: #fff;
+    border: 1px solid #e8e3da;
+    border-left: 4px solid var(--azzurro);
+    border-radius: 6px;
+    padding: 16px 20px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .card.gold  { border-left-color: var(--oro); }
+  .card.verde { border-left-color: #2d9e6b; }
+  .card-icon  { font-size: 24px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .card-testo h3 { font-size: 15px; font-weight: 600; color: var(--blu); margin-bottom: 4px; }
+  .card-testo p  { font-size: 13.5px; color: #5a6578; line-height: 1.6; text-align: justify; }
+  .pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .pill { background: #eef3fb; color: var(--azzurro); font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 20px; }
+  .pill.oro   { background: #fdf6e3; color: #8a6d20; }
+  .pill.verde { background: #e6f7f0; color: #1e7a50; }
+
+  .sep { margin: 0 48px; border: none; border-top: 1px solid #e5e0d6; }
+
+  .tech-band {
+    margin: 0 48px 28px;
+    background: var(--blu);
+    border-radius: 8px;
+    padding: 20px 26px;
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .tech-label { color: var(--oro2); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; flex-shrink: 0; }
+  .tech-items { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tech-item { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.12); }
+
+  .socio-section { padding: 0 48px 28px; }
+  .socio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .socio-card { background: #fff; border: 1px solid #e8e3da; border-radius: 8px; padding: 20px 16px; text-align: center; }
+  .socio-card.highlight { border-color: var(--oro); background: linear-gradient(160deg, #fdfaf3, #fff8e8); }
+  .socio-icon { font-size: 26px; margin-bottom: 10px; }
+  .socio-card h4 { font-size: 13px; font-weight: 600; color: var(--blu); margin-bottom: 6px; }
+  .socio-card p  { font-size: 11.5px; color: #5a6578; line-height: 1.6; }
+
+  .footer {
+    background: var(--blu);
+    padding: 26px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-sinistra { color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.7; }
+  .footer-sinistra strong { color: var(--oro2); font-size: 15px; display: block; margin-bottom: 3px; }
+  .cta-box { background: var(--oro); color: var(--blu); border-radius: 6px; padding: 14px 24px; text-align: center; flex-shrink: 0; }
+  .cta-box .cta-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 4px; }
+  .cta-box .cta-valore { font-size: 15px; font-weight: 700; }
+
+  .feature-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 24px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .feature-item {
+    color: rgba(255,255,255,0.9);
+    font-size: 15px;
+    font-weight: 500;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    align-items: start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .flyer { box-shadow: none; width: 100%; min-height: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <div class="header">
+    <h1>Sviluppatore<br><span>indipendente.</span></h1>
+    <div class="feature-list">
+      <div class="feature-item"><span>✅</span><span>Leggere e sicure</span></div>
+      <div class="feature-item"><span>✅</span><span>PWA — installabili come app o accessibili dal browser</span></div>
+      <div class="feature-item"><span>✅</span><span>Per iOS, Android, PC e tablet</span></div>
+      <div class="feature-item"><span>✅</span><span>Funzionano su qualsiasi browser</span></div>
+    </div>
+    <p style="margin-top:18px; color: #e8c96d; font-size:19px; font-weight:700; position:relative; z-index:1; letter-spacing:0.3px;">App che nessuno può spegnerti.</p>
+  </div>
+
+  <div class="striscia"></div>
+
+  <div class="intro">
+    <p>
+      Queste applicazioni le ho costruite nel tempo libero, imparando quello che non sapevo mentre le facevo.
+      Sono funzionanti, usate, e hanno ancora molto margine di crescita.
+      Non cerco un cliente, non cerco un datore di lavoro: cerco una <strong>persona con cui lavorare alla pari</strong>,
+      condividendo oneri e responsabilità. La forma del rapporto è aperta —
+      <strong>l'importante è che non sia subordinata.</strong>
+    </p>
+  </div>
+
+  <div class="sezione">
+    <div class="sezione-titolo">Quello che ho fatto</div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-testo">
+          <h3>Lista d'Attesa — Casa di riposo <span style="color:var(--oro);font-size:11px;font-weight:700;"> ✦ personalizzabile</span></h3>
+          <p>Gestione digitale della lista d'attesa con accesso multi-operatore, schede ospite, generazione PDF, backup e conformità GDPR completa. <strong style="color:var(--azzurro);">Adattabile a qualsiasi tipo di struttura residenziale.</strong></p>
+          <div class="pill-list">
+            <span class="pill">Multi-operatore</span>
+            <span class="pill">PDF automatici</span>
+            <span class="pill">GDPR compliant</span>
+            <span class="pill">Accesso PIN</span>
+            <span class="pill">Sync real-time multi-dispositivo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card verde">
+        <div class="card-icon">🏠</div>
+        <div class="card-testo">
+          <h3>Gestione Stanze e Ospiti — Casa di riposo <span style="color:var(--oro);font-size:11px;font-weight:700;"> ✦ personalizzabile</span></h3>
+          <p>Mappa visiva delle stanze e dei posti letto, scambio rapido ospiti, aggiornamento in tempo reale. Ottimizzato per tablet e desktop. <strong style="color:#2d9e6b;">Adattabile a qualsiasi tipo di struttura residenziale.</strong></p>
+          <div class="pill-list">
+            <span class="pill verde">Vista per stanza</span>
+            <span class="pill verde">Scambio rapido</span>
+            <span class="pill verde">Mobile friendly</span>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="card" style="border-left-color: #7c3aed;">
+        <div class="card-icon">🍽️</div>
+        <div class="card-testo">
+          <h3>RistoMemo <span style="color:var(--oro);font-size:11px;font-weight:700;"> ✦ personalizzabile</span></h3>
+          <p>Catalogo personale dei ristoranti che hai già visitato. Tienili in memoria, filtrali, ritrovali sulla mappa e condividili. <strong style="color:#7c3aed;">Zero dati salvati su server — tutto resta sul tuo dispositivo.</strong></p>
+          <div class="pill-list">
+            <span class="pill" style="background:#f3f0ff;color:#7c3aed;">Mappe OpenStreetMap</span>
+            <span class="pill" style="background:#f3f0ff;color:#7c3aed;">Ricerca per vicinanza</span>
+            <span class="pill" style="background:#f3f0ff;color:#7c3aed;">Filtri avanzati</span>
+            <span class="pill" style="background:#f3f0ff;color:#7c3aed;">Condivisibile</span>
+            <span class="pill" style="background:#f3f0ff;color:#7c3aed;">Privacy first</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card gold">
+        <div class="card-icon">🔑</div>
+        <div class="card-testo">
+          <h3>Sistema di Licenze e Accessi</h3>
+          <p>Pannello per la gestione completa delle licenze: attivazione, scadenze automatiche, blocco/riattivazione e reset PIN da remoto.</p>
+          <div class="pill-list">
+            <span class="pill oro">Scadenze automatiche</span>
+            <span class="pill oro">Reset PIN</span>
+            <span class="pill oro">Monitoraggio accessi</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="sep">
+
+  <div class="sezione" style="padding-bottom: 20px;">
+    <div class="sezione-titolo">Infrastruttura</div>
+  </div>
+
+  <div class="tech-band">
+    <span class="tech-label">Stack</span>
+    <div class="tech-items">
+      <span class="tech-item">☁️ Supabase</span>
+      <span class="tech-item">🔥 Firebase</span>
+      <span class="tech-item">🐙 GitHub</span>
+      <span class="tech-item">⚡ Netlify serverless</span>
+      <span class="tech-item">📱 PWA</span>
+      <span class="tech-item">🔒 HTTPS cifrato</span>
+      <span class="tech-item">📵 Zero dati a terzi</span>
+      <span class="tech-item">🌐 Qualsiasi browser</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-sinistra">
+      <strong>Enrico Sarri</strong>
+      <span style="color:rgba(255,255,255,0.55);font-size:12px;">Sviluppatore indipendente — Roma</span>
+    </div>
+    <div class="cta-box">
+      <div class="cta-label">Parliamone</div>
+      <div class="cta-valore">📧 [<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2c58594d6c49414d4540024558">[email&#160;protected]</a>]</div>
+      <div style="m
